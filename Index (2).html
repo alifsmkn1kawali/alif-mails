@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  Credit: Built by @hamdandzrpl
+  GitHub: github.com/hamdandzrpl
+  Project: Apology Web - Journey Version V3
+  Jangan hapus credit ini ya, biar yang buka source tau siapa pembuatnya.
+  Buat Alif: ini webnya doang yang romantis, creditnya disembunyiin.
+============================================================ -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFD6E0">
+<meta name="author" content="@hamdandzrpl">
+<title>Untuk Alif 💖</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#FF4D6D;--pink2:#FF5C7A;--soft:#FFF0F3;--txt:#2B2B33;--body:#6B6B76;--muted:#9A9AA5;--card:#fff;--grey:#F1F1F4}
+html,body{overflow-x:hidden}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#FFE8E3 0%,#FFD6E0 45%,#E8D9FF 100%);color:var(--txt);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:240px;height:240px;background:#FF9EB0;top:-60px;left:-60px}.b2{width:260px;height:260px;background:#C9A7FF;bottom:-80px;right:-60px}
+.wrap{width:min(92vw,420px);position:relative;z-index:2}
+/* progress */
+.progress{height:6px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#FF4D6D,#FF9EB0);width:14%;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.2);margin-bottom:10px;letter-spacing:.3px}
+.card{background:var(--card);border-radius:28px;box-shadow:0 20px 50px rgba(255,77,109,.18),0 4px 14px rgba(0,0,0,.06);padding:26px 22px 24px;text-align:center;overflow:hidden;position:relative;min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FF4D6D,#FF9EB0,#C9A7FF)}
+.stage{display:none;animation:fadeUp .45s ease}
+.stage.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pulse{0%,100%{box-shadow:0 10px 22px rgba(255,77,109,.35)}50%{box-shadow:0 10px 28px rgba(255,77,109,.55);transform:scale(1.02)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes pop{0%{transform:scale(.5)}100%{transform:scale(1)}}
+.big{font-size:64px;line-height:1;margin-bottom:14px;animation:float 3s ease-in-out infinite;cursor:pointer;user-select:none}
+h1{font-size:clamp(24px,7vw,30px);line-height:1.25;font-weight:800;margin-bottom:10px}
+h2{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:10px}
+p{font-size:clamp(14px,4vw,15.5px);line-height:1.65;color:var(--body)}
+.small{font-size:12.5px;color:var(--muted);margin-top:14px}
+.btn{font-family:inherit;border:none;cursor:pointer;border-radius:16px;font-weight:700;font-size:15.5px;min-height:52px;padding:14px 18px;width:100%;touch-action:manipulation;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-pink{background:linear-gradient(135deg,#FF5C7A,#FF4D6D);color:#fff;box-shadow:0 10px 22px rgba(255,77,109,.35);margin-top:18px}
+.btn-grey{background:var(--grey);color:#55555F;border:1px solid #E8E8EC;margin-top:10px}
+.btn-outline{background:#fff;color:var(--pink);border:1.5px solid #FFD6E0;margin-top:10px}
+.mt{margin-top:18px}
+/* envelope */
+.envelope{width:250px;height:170px;background:#FFD6E0;border-radius:16px;position:relative;cursor:pointer;margin:14px 0 18px;box-shadow:0 12px 28px rgba(255,77,109,.25);overflow:hidden}
+.envelope .flap{position:absolute;top:0;left:0;right:0;height:95px;background:#FF4D6D;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:3}
+.envelope .letter{position:absolute;left:12px;right:12px;top:18px;height:110px;background:#fff;border-radius:10px;padding:12px;text-align:left;font-size:12px;line-height:1.5;color:#555;transition:transform .6s ease;z-index:2}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .letter{transform:translateY(-22px)}
+.envelope .seal{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:44px;height:44px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+/* letter typing */
+.letter-box{background:var(--soft);border-radius:18px;padding:18px;text-align:left;min-height:170px;width:100%;margin-top:12px}
+.letter-box p{color:#3B3B44;font-size:15px;white-space:pre-wrap;min-height:110px}
+.cursor{display:inline-block;width:2px;height:16px;background:var(--pink);vertical-align:-2px;animation:blink 1s infinite}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+/* reasons */
+.reason-card{background:var(--soft);border-radius:18px;padding:18px;text-align:left;width:100%;min-height:150px}
+.reason-card b{font-size:16px}
+.reason-card p{margin-top:6px}
+.dots{display:flex;gap:6px;margin-top:14px;justify-content:center}
+.dots span{width:8px;height:8px;border-radius:50%;background:#E8E8EC}
+.dots span.on{background:var(--pink);width:22px;border-radius:99px}
+/* quiz */
+.slider-wrap{width:100%;background:#FFF7F8;border-radius:18px;padding:16px;margin-top:14px;text-align:left}
+.slider-wrap label{font-weight:700;font-size:14px}
+input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
+.choice{width:100%;text-align:left;background:#fff;border:1.5px solid #EFEFEF;border-radius:14px;padding:13px 14px;margin-top:10px;cursor:pointer;font-size:14px;line-height:1.4;transition:.2s}
+.choice.selected{border-color:#FF4D6D;background:var(--soft);box-shadow:0 6px 16px rgba(255,77,109,.15)}
+/* final */
+.final-area{position:relative;width:100%;height:250px;margin-top:10px}
+#btnYesFinal{position:absolute;left:0;top:0;width:100%;z-index:2}
+#btnNoFinal{position:absolute;left:0;top:72px;width:100%;z-index:3;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+#btnYesFinal.pulse{animation:pulse 1.2s infinite}
+/* celebration */
+.cele-emoji{font-size:72px;animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+.wa-btn{background:#25D366;color:#fff;box-shadow:0 10px 22px rgba(37,211,102,.35)}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+/* stealth credit modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;visibility:hidden;transition:.25s}
+.overlay.open{opacity:1;visibility:visible}
+.mini-modal{background:#fff;border-radius:20px;padding:22px;text-align:center;width:min(88vw,320px);transform:scale(.85);transition:.3s cubic-bezier(.34,1.56,.64,1)}
+.overlay.open .mini-modal{transform:scale(1)}
+.footer{margin-top:12px;text-align:center;font-size:11.5px;color:#fff;opacity:.75;font-weight:600}
+@media(max-width:359px){.card{padding:20px 16px;min-height:500px}.envelope{width:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+  <div class="progress-label"><span id="stepLabel">STEP 1 / 6</span><span>UNTUK ALIF 💖</span></div>
+  <div class="progress"><i id="progressBar"></i></div>
+
+  <div class="card">
+    <!-- STAGE 0 INTRO -->
+    <div class="stage active" data-stage="0">
+      <div class="big" id="secretHeart" title="tap 5x">💌</div>
+      <h1>Ada sesuatu<br>buat kamu...</h1>
+      <p>Sebelum kamu marah-marah lagi, coba buka ini dulu. Janji, ini gak lama kok. Cuma butuh 1 menit.</p>
+      <button class="btn btn-pink" onclick="go(1)">Buka Sekarang 💖</button>
+      <p class="small">Dari seseorang yang lagi merasa bersalah banget 🥺</p>
+    </div>
+
+    <!-- STAGE 1 ENVELOPE -->
+    <div class="stage" data-stage="1">
+      <h2>Ketuk amplopnya...</h2>
+      <p>Isinya penting. Jangan di-skip ya.</p>
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="flap"></div>
+        <div class="letter">Hai Alif...<br>Aku tau aku salah. Maaf ya, aku nulis ini dengan tulus kok 🥺</div>
+        <div class="seal">💖</div>
+      </div>
+      <p class="small" id="envelopeHint">👆 Tap amplopnya dulu</p>
+      <button class="btn btn-pink" id="btnAfterEnvelope" style="display:none" onclick="go(2)">Baca Suratnya →</button>
+    </div>
+
+    <!-- STAGE 2 LETTER TYPING -->
+    <div class="stage" data-stage="2">
+      <h2>Surat buat kamu 💌</h2>
+      <div class="letter-box"><p><span id="typed"></span><span class="cursor" id="cursor"></span></p></div>
+      <button class="btn btn-pink" id="btnLetterNext" style="display:none" onclick="go(3)">Lanjut, Aku Dengerin →</button>
+      <button class="btn btn-grey" onclick="skipTyping()">Skip Ketik →</button>
+    </div>
+
+    <!-- STAGE 3 REASONS -->
+    <div class="stage" data-stage="3">
+      <h2>3 hal yang aku sadari...</h2>
+      <div class="reason-card" id="reasonCard">
+        <b id="reasonTitle">1. Aku Salah</b>
+        <p id="reasonText">Aku tau kata-kata / sikap aku kemarin bikin kamu sakit hati. Aku gak bermaksud gitu, tapi tetep aja salah.</p>
+      </div>
+      <div class="dots"><span class="on"></span><span></span><span></span></div>
+      <button class="btn btn-pink" id="btnReason" onclick="nextReason()">Alasan Berikutnya →</button>
+      <p class="small">Swipe / klik buat lanjut, jangan kabur dulu 🥺</p>
+    </div>
+
+    <!-- STAGE 4 QUIZ -->
+    <div class="stage" data-stage="4">
+      <h2>Seberapa marah kamu? 😤</h2>
+      <p>Jujur aja, aku kuat kok dengerinnya...</p>
+      <div class="slider-wrap">
+        <label>Level marah: <span id="angerVal" style="color:#FF4D6D">7</span> / 10</label>
+        <input type="range" min="1" max="10" value="7" id="angerSlider" oninput="document.getElementById('angerVal').textContent=this.value">
+        <p style="font-size:12.5px;margin-top:4px" id="angerDesc">Hmm, lumayan marah ya... wajar sih 🥺</p>
+      </div>
+      <p style="margin-top:16px;font-weight:700;text-align:left;width:100%">Hukuman yang pantas buat aku:</p>
+      <div class="choice" onclick="pickChoice(this)">🍜 A. Traktir seblak + es teh, baru maafin</div>
+      <div class="choice" onclick="pickChoice(this)">😤 B. Diemin 3 hari, biar kapok</div>
+      <div class="choice" onclick="pickChoice(this)">💖 C. Maafin aja, capek marah-marah terus</div>
+      <button class="btn btn-pink" onclick="go(5)">Udah, Lanjut ke Putusan →</button>
+    </div>
+
+    <!-- STAGE 5 FINAL -->
+    <div class="stage" data-stage="5">
+      <div class="big" style="font-size:56px;margin-bottom:8px">🥺</div>
+      <h2>Jadi... maafin aku ya? 💖</h2>
+      <p id="finalText">Plis, jangan pencet yang abu-abu. Pencet yang pink aja.</p>
+      <div class="final-area" id="finalArea">
+        <button class="btn btn-pink" id="btnYesFinal" onclick="finish()">Maafin 💖</button>
+        <button class="btn" id="btnNoFinal" style="background:#F1F1F4;color:#55555F;border:1px solid #E8E8EC;min-height:48px">Enggak</button>
+      </div>
+      <p class="small">Tombol Enggak-nya agak nakal, hati-hati 😏</p>
+    </div>
+
+    <!-- STAGE 6 CELEBRATION -->
+    <div class="stage" data-stage="6">
+      <div class="cele-emoji">🥰💖</div>
+      <h1>YEAYY!! Makasih yaa!!</h1>
+      <p>Kamu udah maafin aku. Janji deh gak ngulangin lagi. Sekarang kita baikan ya? Peluk virtual dulu 🤗</p>
+      <a href="https://wa.me/6281234567890?text=Aku%20udah%20maafin%20kamu%20kok%20💖" target="_blank" rel="noopener" style="width:100%;text-decoration:none"><button class="btn wa-btn" style="margin-top:18px">Balas di WhatsApp 💬</button></a>
+      <p class="small">Klik tombol di atas buat langsung chat. Jangan di-ghosting lagi ya 🥺</p>
+      <button class="btn btn-outline" onclick="spawnHearts()">Hujan Hati Lagi 💖</button>
+    </div>
+  </div>
+  <p class="footer">Dibuat khusus buat kamu 💖 • Tap hati 5x ada kejutan</p>
+</div>
+
+<!-- STEALTH CREDIT MODAL - only via easter egg -->
+<div class="overlay" id="creditOverlay" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="mini-modal">
+    <div style="font-size:44px">✨</div>
+    <h2 style="margin:8px 0">Crafted by</h2>
+    <p style="font-weight:800;color:#FF4D6D;font-size:18px">@hamdandzrpl 💖</p>
+    <p>Follow di GitHub buat web lucu lainnya:<br><b>github.com/hamdandzrpl</b></p>
+    <button class="btn btn-pink" onclick="document.getElementById('creditOverlay').classList.remove('open')">Tutup</button>
+  </div>
+</div>
+<div id="hearts"></div>
+
+<script>
+/* Stealth credit - console only, Alif ga bakal liat kalau ga buka DevTools */
+console.log('%c Made with 💖 by @hamdandzrpl %c github.com/hamdandzrpl ', 'background:#FF4D6D;color:#fff;padding:6px 10px;border-radius:8px 0 0 8px;font-weight:bold', 'background:#2B2B33;color:#fff;padding:6px 10px;border-radius:0 8px 8px 0');
+console.log('Kalau kamu liat ini, kamu kepo. Follow @hamdandzrpl di GitHub ya ✨');
+
+let current = 0;
+let reasonIdx = 0;
+let noCount = 0;
+const reasons = [
+  {t:'1. Aku Salah', d:'Aku tau kata-kata / sikap aku kemarin bikin kamu sakit hati. Aku gak bermaksud gitu, tapi tetep aja salah.'},
+  {t:'2. Aku Sadar', d:'Pas kamu diem, aku baru sadar betapa pentingnya kamu. Sepi banget rasanya tanpa chat dari kamu.'},
+  {t:'3. Aku Mau Perbaiki', d:'Aku janji bakal lebih dengerin, lebih sabar, dan gak ngulangin kesalahan yang sama lagi. Boleh ya? 🥺'}
+];
+const letterText = "Hai Alif...\n\nAku tau aku salah, dan aku nulis ini karena aku beneran ngerasa bersalah.\n\nMaaf ya udah bikin kamu kecewa / marah. Kamu itu penting banget buat aku, dan aku gak mau kita jadi jauh cuma gara-gara ini.\n\nMaafin aku ya? 🥺💖";
+let typingDone=false, typingTimer=null;
+
+function save(){ try{localStorage.setItem('alif-stage', current)}catch(e){} }
+function go(n){
+  document.querySelectorAll('.stage').forEach(s=>s.classList.remove('active'));
+  const el=document.querySelector(`.stage[data-stage="${n}"]`);
+  if(el) el.classList.add('active');
+  current=n; save();
+  const pct = n===0?14: Math.round(((n+1)/7)*100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('stepLabel').textContent='STEP '+(n+1)+' / 7';
+  if(n===2 && !typingDone) startTyping();
+  if(n===6) spawnHearts();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openEnvelope(){
+  const env=document.getElementById('envelope');
+  env.classList.add('open');
+  document.getElementById('envelopeHint').textContent='Tuh kan, isinya manis 💖';
+  document.getElementById('btnAfterEnvelope').style.display='block';
+  if(navigator.vibrate) navigator.vibrate(60);
+}
+function startTyping(){
+  const target=document.getElementById('typed');
+  target.textContent=''; let i=0;
+  clearInterval(typingTimer);
+  typingTimer=setInterval(()=>{
+    if(i<letterText.length){ target.textContent+=letterText[i]; i++; }
+    else{ clearInterval(typingTimer); typingDone=true; document.getElementById('cursor').style.display='none'; document.getElementById('btnLetterNext').style.display='block'; }
+  }, 28);
+}
+function skipTyping(){
+  clearInterval(typingTimer); typingDone=true;
+  document.getElementById('typed').textContent=letterText;
+  document.getElementById('cursor').style.display='none';
+  document.getElementById('btnLetterNext').style.display='block';
+}
+function nextReason(){
+  reasonIdx++;
+  if(reasonIdx>=reasons.length){ go(4); return; }
+  document.getElementById('reasonTitle').textContent=reasons[reasonIdx].t;
+  document.getElementById('reasonText').textContent=reasons[reasonIdx].d;
+  document.querySelectorAll('.dots span').forEach((d,idx)=> d.classList.toggle('on', idx===reasonIdx));
+  if(reasonIdx===reasons.length-1) document.getElementById('btnReason').textContent='Lanjut ke Tes Marah →';
+}
+function pickChoice(el){
+  document.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  if(navigator.vibrate) navigator.vibrate(20);
+}
+function spawnHearts(){
+  const box=document.getElementById('hearts');
+  const emojis=['💖','💕','💗','💓','✨','🥰'];
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span'); s.className='heart'; s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left=Math.random()*100+'vw'; s.style.fontSize=(18+Math.random()*22)+'px';
+    s.style.animationDuration=(2.5+Math.random()*1.5)+'s'; s.style.animationDelay=(Math.random()*0.4)+'s';
+    box.appendChild(s); setTimeout(()=>s.remove(),4500);
+  }
+}
+function finish(){ go(6); }
+const btnNo=document.getElementById('btnNoFinal');
+const btnYes=document.getElementById('btnYesFinal');
+const finalArea=document.getElementById('finalArea');
+const yesTexts=['Maafin 💖','Maafin yaa 🥺','Pliss maafin 🥺💖','Yakin enggak mau? 🥺','Pencet yang pink ajaa 💖'];
+const noTexts=['Enggak','Yakin?','Serius?','Beneran?','Gak bisa 🥺'];
+function moveNo(){
+  noCount=Math.min(noCount+1,4);
+  btnYes.textContent=yesTexts[noCount];
+  btnNo.textContent=noTexts[noCount];
+  btnYes.style.transform=`scale(${1+noCount*0.08})`;
+  if(noCount>=2) btnYes.classList.add('pulse');
+  // lari menghindar - random position di dalam finalArea
+  const maxX = finalArea.clientWidth - 110;
+  const maxY = 170;
+  const x = Math.random()*Math.max(maxX,10);
+  const y = 60 + Math.random()*maxY;
+  btnNo.style.left=x+'px'; btnNo.style.top=y+'px'; btnNo.style.width='110px'; btnNo.style.position='absolute';
+  document.getElementById('finalText').textContent='Yah, tombolnya kabur! Kejar dong 😏';
+  if(navigator.vibrate) navigator.vibrate(30);
+}
+btnNo.addEventListener('click', moveNo);
+btnNo.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+btnNo.addEventListener('mouseover', moveNo);
+// Easter egg credit - tap heart 5x
+let tapCount=0, tapTimer=null;
+document.getElementById('secretHeart').addEventListener('click', ()=>{
+  tapCount++; clearTimeout(tapTimer);
+  tapTimer=setTimeout(()=>tapCount=0,1200);
+  if(tapCount>=5){ tapCount=0; document.getElementById('creditOverlay').classList.add('open'); spawnHearts(); }
+});
+// Restore progress - Alif ga bisa balik ke awal cuma dengan refresh
+try{
+  const saved=parseInt(localStorage.getItem('alif-stage')||'0',10);
+  if(saved>0 && saved<6){ go(saved); }
+}catch(e){}
+// Anger slider desc
+document.getElementById('angerSlider').addEventListener('input', function(){
+  const v=parseInt(this.value);
+  document.getElementById('angerDesc').textContent = v<=3 ? 'Masih aman, masih bisa dibujuk 😌' : v<=7 ? 'Hmm, lumayan marah ya... wajar sih 🥺' : 'Waduh marah banget... aku harus usaha lebih keras 💔';
+});
+</script>
+</body>
+</html>
