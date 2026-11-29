@@ -184,12 +184,9 @@ Orang normal gak bakal tap 5x, mereka langsung klik `Buka Sekarang`. Jadi aman.
 
 <div align="center">
 
-### 👇 Kepoin Akun Gue
+### 👇 my Akun 👇
 
-[[💖 Follow @abangakuntiktik](https://img.shields.io/badge/💖_Follow_%40abangakuntiktik-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/abangakuntiktik)
-[[📩 DM Sekarang](https://img.shields.io/badge/📩_DM_Sekarang-25D366?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/abangakuntiktik)
-
-> Tombol di atas langsung ke akun gue — klik aja, gak perlu cari-cari lagi.
+[[💖 Follow @hamdandzakir](https://img.shields.io/badge/💖_Follow_%40abangakuntiktik-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://github.com/hamdandzrpl)
 
 </div>
 
@@ -213,20 +210,3 @@ _Bikin web lucu lainnya? Cek GitHub-nya._
 </div>
 
 
----
-
-## 🔘 Cara Bikin Tombol di README
-
-Di README, tombol itu = **badge + link**. Formatnya gini:
-
-```markdown
-[![Teks Tombol](https://img.shields.io/badge/Teks-Warna?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/abangakuntiktik)
-```
-
-| Bagian | Artinya |
-| :--- | :--- |
-| `[![Teks Tombol](...badge...)]` | Tampilan tombolnya |
-| `(https://instagram.com/abangakuntiktik)` | Kemana tombol itu ngarah pas diklik |
-| `style=for-the-badge` | Biar keliatan kayak tombol gede, bukan teks biasa |
-
-Mau nambah tombol baru? Copy 1 baris di atas, ganti teks + link-nya aja. Di repo ini, semua tombol utama udah gue arahin ke **https://instagram.com/abangakuntiktik**.
