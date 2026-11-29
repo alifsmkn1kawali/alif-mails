@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  PROJECT TERSTRUKTUR - V3.3 Final
+  Struktur:
+    index.html  -> struktur HTML doang
+    style.css   -> semua styling
+    script.js   -> semua logika / interaksi
+  ============================================================
+  <!-- ============================================================
+  Credit: Built by @hamdandzrpl
+  GitHub: github.com/hamdandzrpl
+  Project: Apology Web - Journey V3.3 (No Name + Subtle Reset)
+  Credit disembunyiin: cuma di source / console / easter egg tap 5x.
+============================================================ -->
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFD6E0">
+<meta name="author" content="@hamdandzrpl">
+<title>Untuk Kamu 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+  <div class="progress-label"><span id="stepLabel">STEP 1 / 7</span><span>UNTUK KAMU 💖</span></div>
+  <div class="progress"><i id="progressBar"></i></div>
+  <div class="card" id="mainCard">
+    <div class="stage active" data-stage="0">
+      <div class="big" id="secretHeart" title="💌">💌</div>
+      <h1>Ada sesuatu<br>buat kamu...</h1>
+      <p>Sebelum kamu marah-marah lagi, coba buka ini dulu. Janji, ini gak lama kok. Cuma butuh 1 menit.</p>
+      <button class="btn btn-pink" onclick="go(1)">Buka Sekarang 💖</button>
+      <p class="small">Dari seseorang yang lagi merasa bersalah banget 🥺</p>
+    </div>
+    <div class="stage" data-stage="1">
+      <h2>Ketuk amplopnya...</h2>
+      <p>Isinya penting. Jangan di-skip ya.</p>
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="letter-pop"><b>Hai kamu... 🥺</b><p>Aku tau aku salah. Maaf ya, aku nulis ini dengan tulus kok. Baca sampe habis ya.</p></div>
+        <div class="envelope" id="envelope" onclick="openEnvelope()"><div class="flap"></div><div class="seal">💖</div></div>
+      </div>
+      <p class="small" id="envelopeHint">👆 Tap amplopnya dulu</p>
+      <button class="btn btn-pink" id="btnAfterEnvelope" style="display:none" onclick="go(2)">Baca Suratnya →</button>
+    </div>
+    <div class="stage" data-stage="2">
+      <h2>Surat buat kamu 💌</h2>
+      <div class="letter-box" id="letterBox"><p><span id="typed"></span><span class="cursor" id="cursor"></span></p></div>
+      <div class="tap-hint" id="tapHint">👆 Tap dimana aja biar ngetiknya ngebut</div>
+      <button class="btn btn-pink" id="btnLetterNext" style="display:none" onclick="go(3)">Lanjut, Aku Dengerin →</button>
+    </div>
+    <div class="stage" data-stage="3">
+      <h2>3 hal yang aku sadari...</h2>
+      <div class="reason-card"><b id="reasonTitle">1. Aku Salah</b><p id="reasonText">Aku tau kata-kata / sikap aku kemarin bikin kamu sakit hati. Aku gak bermaksud gitu, tapi tetep aja salah.</p></div>
+      <div class="dots"><span class="on"></span><span></span><span></span></div>
+      <button class="btn btn-pink" id="btnReason" onclick="nextReason()">Alasan Berikutnya →</button>
+      <p class="small">Klik buat lanjut, jangan kabur dulu 🥺</p>
+    </div>
+    <div class="stage" data-stage="4">
+      <div class="big" style="font-size:52px;margin-bottom:10px">🫂</div>
+      <h2>Sebelum lanjut...</h2>
+      <p>Gapapa kok kalau masih belum sepenuhnya oke. Coba pilih yang paling kerasa sekarang:</p>
+      <div class="choice" onclick="pickChoice(this)">😤 Masih kesel, butuh waktu dulu</div>
+      <div class="choice" onclick="pickChoice(this)">😕 Bingung, gatau harus ngomong apa</div>
+      <div class="choice" onclick="pickChoice(this)">🙂 Udah agak mendingan, tapi masih kepikiran</div>
+      <div class="choice" onclick="pickChoice(this)">😶 Lagi males ngomong, baca aja dulu</div>
+      <p class="small" id="checkinFeedback" style="min-height:20px">Pilih salah satu ya, ga ada jawaban yang salah kok.</p>
+      <button class="btn btn-pink" onclick="go(5)">Lanjut ke Putusan →</button>
+      <button class="btn btn-grey" onclick="go(5)">Skip aja, langsung lanjut →</button>
+    </div>
+    <div class="stage" data-stage="5">
+      <div class="big" style="font-size:56px;margin-bottom:8px">🥺</div>
+      <h2>Jadi... maafin aku ya? 💖</h2>
+      <p id="finalText">Plis, jangan pencet yang abu-abu. Pencet yang pink aja.</p>
+      <div class="final-area" id="finalArea">
+        <button class="btn btn-pink" id="btnYesFinal" onclick="finish()">Maafin 💖</button>
+        <button class="btn" id="btnNoFinal" style="background:#F1F1F4;color:#55555F;border:1px solid #E8E8EC;min-height:48px">Enggak</button>
+      </div>
+      <p class="small">Tombol Enggak-nya agak nakal, hati-hati 😏</p>
+    </div>
+    <div class="stage" data-stage="6">
+      <div class="cele-emoji">🥰💖</div>
+      <h1>YEAYY!! Makasih yaa!!</h1>
+      <p>Kamu udah maafin aku. Janji deh gak ngulangin lagi. Sekarang kita baikan ya? Peluk virtual dulu 🤗</p>
+      <a href="https://wa.me/6281234567890?text=Aku%20udah%20maafin%20kamu%20kok%20💖" target="_blank" rel="noopener" style="width:100%;text-decoration:none"><button class="btn wa-btn" style="margin-top:18px">Balas di WhatsApp 💬</button></a>
+      <p class="small">Klik tombol di atas buat langsung chat. Jangan di-ghosting lagi ya 🥺</p>
+      <button class="btn btn-outline" onclick="spawnHearts()">Hujan Hati Lagi 💖</button>
+    </div>
+  </div>
+  <p class="footer">Dibuat khusus buat kamu 💖</p>
+  <!-- RESET SAMAR: kecil, transparan, di bawah footer. Sengaja ga pake tombol gede biar ga mencolok. -->
+  <div class="reset-wrap"><button class="reset-subtle" id="resetBtn" title="Ulang dari awal">↺ ulang dari awal</button></div>
+</div>
+<div class="overlay" id="creditOverlay" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="mini-modal">
+    <div style="font-size:44px">✨</div>
+    <h2 style="margin:8px 0">Crafted by</h2>
+    <p style="font-weight:800;color:#FF4D6D;font-size:18px">@hamdandzrpl 💖</p>
+    <p>Follow di GitHub buat web lucu lainnya:<br><b>github.com/hamdandzrpl</b></p>
+    <button class="btn btn-pink" onclick="document.getElementById('creditOverlay').classList.remove('open')">Tutup</button>
+  </div>
+</div>
+<!-- Konfirmasi reset samar -->
+<div class="overlay" id="resetOverlay" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="mini-modal">
+    <div style="font-size:40px">↺</div>
+    <h2 style="margin:8px 0">Ulang dari awal?</h2>
+    <p>Progresnya bakal kehapus dan balik ke halaman pertama.</p>
+    <button class="btn btn-pink" onclick="doReset()">Iya, Ulang</button>
+    <button class="btn btn-grey" onclick="document.getElementById('resetOverlay').classList.remove('open')">Gak jadi</button>
+  </div>
+</div>
+<div id="hearts"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
