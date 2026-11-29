@@ -2,8 +2,8 @@
 <!-- ============================================================
   Credit: Built by @hamdandzrpl
   GitHub: github.com/hamdandzrpl
-  Project: Apology Web - Journey Version V3.1 (No Name Version)
-  Credit disembunyiin, cuma keliatan di source / console / easter egg.
+  Project: Apology Web - Journey V3.3 (No Name + Subtle Reset)
+  Credit disembunyiin: cuma di source / console / easter egg tap 5x.
 ============================================================ -->
 <html lang="id">
 <head>
@@ -14,15 +14,25 @@
 <title>Untuk Kamu 💖</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--pink:#FF4D6D;--pink2:#FF5C7A;--soft:#FFF0F3;--txt:#2B2B33;--body:#6B6B76;--muted:#9A9AA5;--card:#fff;--grey:#F1F1F4}
+/* ANTI-HIGHLIGHT: semua teks ga bisa di-block / di-select pake cursor, tapi tombol & klik tetap jalan */
+/* user-select:none itu cuma matiin seleksi, BUKAN matiin click/pointer-events, jadi tombol gerak tetap bisa diklik */
+html,body,.wrap,.card,.stage,h1,h2,h3,p,span,div,button,label,b{
+  -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+  -webkit-touch-callout:none; /* matiin popup Copy/Select di iPhone pas long-press */
+  -webkit-tap-highlight-color:transparent;
+}
+::selection{background:transparent;color:inherit} /* kalau ke-select pun ga keliatan biru */
+::-moz-selection{background:transparent;color:inherit}
+img{ -webkit-user-drag:none; user-drag:none; }
+:root{--pink:#FF4D6D;--soft:#FFF0F3;--txt:#2B2B33;--body:#6B6B76;--muted:#9A9AA5;--card:#fff;--grey:#F1F1F4}
 html,body{overflow-x:hidden}
 body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#FFE8E3 0%,#FFD6E0 45%,#E8D9FF 100%);color:var(--txt);min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
 .blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;z-index:0}
 .b1{width:240px;height:240px;background:#FF9EB0;top:-60px;left:-60px}.b2{width:260px;height:260px;background:#C9A7FF;bottom:-80px;right:-60px}
 .wrap{width:min(92vw,420px);position:relative;z-index:2}
-.progress{height:6px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.progress{height:6px;background:rgba(255,255,255,.7);border-radius:99px;overflow:hidden;margin-bottom:12px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#FF4D6D,#FF9EB0);width:14%;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
-.progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.2);margin-bottom:10px;letter-spacing:.3px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.2);margin-bottom:10px}
 .card{background:var(--card);border-radius:28px;box-shadow:0 20px 50px rgba(255,77,109,.18),0 4px 14px rgba(0,0,0,.06);padding:26px 22px 24px;text-align:center;overflow:hidden;position:relative;min-height:540px;display:flex;flex-direction:column;justify-content:center}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#FF4D6D,#FF9EB0,#C9A7FF)}
 .stage{display:none;animation:fadeUp .45s ease}
@@ -36,51 +46,36 @@ h1{font-size:clamp(24px,7vw,30px);line-height:1.25;font-weight:800;margin-bottom
 h2{font-size:22px;line-height:1.3;font-weight:800;margin-bottom:10px}
 p{font-size:clamp(14px,4vw,15.5px);line-height:1.65;color:var(--body)}
 .small{font-size:12.5px;color:var(--muted);margin-top:14px}
-.btn{font-family:inherit;border:none;cursor:pointer;border-radius:16px;font-weight:700;font-size:15.5px;min-height:52px;padding:14px 18px;width:100%;touch-action:manipulation;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn{font-family:inherit;border:none;cursor:pointer;border-radius:16px;font-weight:700;font-size:15.5px;min-height:52px;padding:14px 18px;width:100%;touch-action:manipulation;transition:transform .2s ease,box-shadow .2s ease}
 .btn:active{transform:scale(.97)}
 .btn-pink{background:linear-gradient(135deg,#FF5C7A,#FF4D6D);color:#fff;box-shadow:0 10px 22px rgba(255,77,109,.35);margin-top:18px}
 .btn-grey{background:var(--grey);color:#55555F;border:1px solid #E8E8EC;margin-top:10px}
 .btn-outline{background:#fff;color:var(--pink);border:1.5px solid #FFD6E0;margin-top:10px}
-
-/* ============ ENVELOPE - FIXED VERSION ============ */
-/* Wrapper punya ruang ekstra di atas biar surat bisa muncul tanpa kepotong */
+/* ENVELOPE FIXED */
 .envelope-stage{position:relative;width:100%;height:275px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 4px}
 .envelope{position:relative;width:260px;height:165px;background:#FFC2D1;border-radius:16px;box-shadow:0 12px 28px rgba(255,77,109,.25);cursor:pointer;overflow:hidden;flex-shrink:0}
-/* Kantong depan - segitiga bawah, biar keliatan kayak amplop beneran */
 .envelope::after{content:"";position:absolute;left:0;right:0;bottom:0;height:95px;background:#FFD6E0;clip-path:polygon(0 100%,0 18%,50% 78%,100% 18%,100% 100%);z-index:3;border-radius:0 0 16px 16px}
-/* Flap atas */
-.envelope .flap{position:absolute;top:0;left:0;right:0;height:92px;background:#FF4D6D;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .6s ease, opacity .3s;z-index:4;border-radius:16px 16px 0 0}
+.envelope .flap{position:absolute;top:0;left:0;right:0;height:92px;background:#FF4D6D;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .6s ease,opacity .3s;z-index:4;border-radius:16px 16px 0 0}
 .envelope.open .flap{transform:rotateX(180deg);opacity:.95}
-/* Seal - hilang pas kebuka, biar ga nutupin teks */
-.envelope .seal{position:absolute;left:50%;top:68px;transform:translateX(-50%);width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .35s ease, opacity .3s}
+.envelope .seal{position:absolute;left:50%;top:68px;transform:translateX(-50%);width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:5;box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .35s ease,opacity .3s}
 .envelope.open .seal{transform:translateX(-50%) scale(0);opacity:0}
-/* Surat pop-up - TERPISAH dari amplop, jadi teks ga kepotong / ketumpuk flap */
-.letter-pop{position:absolute;left:50%;top:0;width:248px;background:#fff;border-radius:14px;padding:16px;text-align:left;box-shadow:0 16px 32px rgba(0,0,0,.18);transform:translate(-50%,38px) scale(.88);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1), opacity .4s;z-index:6}
-.letter-pop b{font-size:14px;color:#2B2B33}
-.letter-pop p{font-size:13.5px;line-height:1.55;margin-top:4px;color:#555}
+.letter-pop{position:absolute;left:50%;top:0;width:248px;background:#fff;border-radius:14px;padding:16px;text-align:left;box-shadow:0 16px 32px rgba(0,0,0,.18);transform:translate(-50%,38px) scale(.88);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .4s;z-index:6}
+.letter-pop b{font-size:14px;color:#2B2B33}.letter-pop p{font-size:13.5px;line-height:1.55;margin-top:4px;color:#555}
 .envelope-stage.open .letter-pop{transform:translate(-50%,0) scale(1);opacity:1}
-
-/* ============ LETTER TYPING ============ */
+/* LETTER */
 .letter-box{background:var(--soft);border-radius:18px;padding:18px;text-align:left;min-height:195px;width:100%;margin-top:12px;cursor:pointer}
 .letter-box p{color:#3B3B44;font-size:15px;white-space:pre-wrap;min-height:135px}
 .cursor{display:inline-block;width:2px;height:16px;background:var(--pink);vertical-align:-2px;animation:blink 1s infinite}
 @keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
 .tap-hint{font-size:12.5px;color:#FF4D6D;font-weight:700;margin-top:10px;background:#FFF0F3;padding:8px 12px;border-radius:99px}
 .tap-hint.fast{background:#FF4D6D;color:#fff}
-/* reasons */
 .reason-card{background:var(--soft);border-radius:18px;padding:18px;text-align:left;width:100%;min-height:150px}
-.reason-card b{font-size:16px}
-.reason-card p{margin-top:6px}
+.reason-card b{font-size:16px}.reason-card p{margin-top:6px}
 .dots{display:flex;gap:6px;margin-top:14px;justify-content:center}
 .dots span{width:8px;height:8px;border-radius:50%;background:#E8E8EC;transition:.3s}
 .dots span.on{background:var(--pink);width:22px;border-radius:99px}
-/* quiz */
-.slider-wrap{width:100%;background:#FFF7F8;border-radius:18px;padding:16px;margin-top:14px;text-align:left}
-.slider-wrap label{font-weight:700;font-size:14px}
-input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
 .choice{width:100%;text-align:left;background:#fff;border:1.5px solid #EFEFEF;border-radius:14px;padding:13px 14px;margin-top:10px;cursor:pointer;font-size:14px;line-height:1.4;transition:.2s}
 .choice.selected{border-color:#FF4D6D;background:var(--soft);box-shadow:0 6px 16px rgba(255,77,109,.15)}
-/* final */
 .final-area{position:relative;width:100%;height:250px;margin-top:10px}
 #btnYesFinal{position:absolute;left:0;top:0;width:100%;z-index:2}
 #btnNoFinal{position:absolute;left:0;top:72px;width:100%;z-index:3;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
@@ -95,6 +90,11 @@ input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
 .mini-modal{background:#fff;border-radius:20px;padding:22px;text-align:center;width:min(88vw,320px);transform:scale(.85);transition:.3s cubic-bezier(.34,1.56,.64,1)}
 .overlay.open .mini-modal{transform:scale(1)}
 .footer{margin-top:12px;text-align:center;font-size:11.5px;color:#fff;opacity:.75;font-weight:600}
+/* RESET SAMAR - sengaja kecil & transparan biar ga mencolok */
+.reset-wrap{text-align:center;margin-top:6px}
+.reset-subtle{background:none;border:none;color:rgba(255,255,255,.55);font-size:10.5px;letter-spacing:.2px;cursor:pointer;padding:6px 10px;min-height:auto;width:auto;opacity:.45;font-weight:500}
+.reset-subtle:hover,.reset-subtle:active{opacity:.95;color:#fff}
+.reset-subtle:focus-visible{outline:1px solid rgba(255,255,255,.6);outline-offset:2px}
 @media(max-width:359px){.card{padding:20px 16px;min-height:520px}.envelope{width:230px}.letter-pop{width:225px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -104,60 +104,37 @@ input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
 <div class="wrap">
   <div class="progress-label"><span id="stepLabel">STEP 1 / 7</span><span>UNTUK KAMU 💖</span></div>
   <div class="progress"><i id="progressBar"></i></div>
-
   <div class="card" id="mainCard">
-    <!-- STAGE 0 INTRO - TANPA NAMA -->
     <div class="stage active" data-stage="0">
-      <div class="big" id="secretHeart">💌</div>
+      <div class="big" id="secretHeart" title="💌">💌</div>
       <h1>Ada sesuatu<br>buat kamu...</h1>
       <p>Sebelum kamu marah-marah lagi, coba buka ini dulu. Janji, ini gak lama kok. Cuma butuh 1 menit.</p>
       <button class="btn btn-pink" onclick="go(1)">Buka Sekarang 💖</button>
       <p class="small">Dari seseorang yang lagi merasa bersalah banget 🥺</p>
     </div>
-
-    <!-- STAGE 1 ENVELOPE - FIXED -->
     <div class="stage" data-stage="1">
       <h2>Ketuk amplopnya...</h2>
       <p>Isinya penting. Jangan di-skip ya.</p>
       <div class="envelope-stage" id="envelopeStage">
-        <!-- Surat pop-up, di luar amplop biar ga kepotong -->
-        <div class="letter-pop">
-          <b>Hai kamu... 🥺</b>
-          <p>Aku tau aku salah. Maaf ya, aku nulis ini dengan tulus kok. Baca sampe habis ya.</p>
-        </div>
-        <div class="envelope" id="envelope" onclick="openEnvelope()">
-          <div class="flap"></div>
-          <div class="seal">💖</div>
-        </div>
+        <div class="letter-pop"><b>Hai kamu... 🥺</b><p>Aku tau aku salah. Maaf ya, aku nulis ini dengan tulus kok. Baca sampe habis ya.</p></div>
+        <div class="envelope" id="envelope" onclick="openEnvelope()"><div class="flap"></div><div class="seal">💖</div></div>
       </div>
       <p class="small" id="envelopeHint">👆 Tap amplopnya dulu</p>
       <button class="btn btn-pink" id="btnAfterEnvelope" style="display:none" onclick="go(2)">Baca Suratnya →</button>
     </div>
-
-    <!-- STAGE 2 LETTER TYPING - KLIK DIMANA AJA BUAT NGEBUT -->
     <div class="stage" data-stage="2">
       <h2>Surat buat kamu 💌</h2>
-      <div class="letter-box" id="letterBox">
-        <p><span id="typed"></span><span class="cursor" id="cursor"></span></p>
-      </div>
+      <div class="letter-box" id="letterBox"><p><span id="typed"></span><span class="cursor" id="cursor"></span></p></div>
       <div class="tap-hint" id="tapHint">👆 Tap dimana aja biar ngetiknya ngebut</div>
       <button class="btn btn-pink" id="btnLetterNext" style="display:none" onclick="go(3)">Lanjut, Aku Dengerin →</button>
     </div>
-
-    <!-- STAGE 3 REASONS -->
     <div class="stage" data-stage="3">
       <h2>3 hal yang aku sadari...</h2>
-      <div class="reason-card" id="reasonCard">
-        <b id="reasonTitle">1. Aku Salah</b>
-        <p id="reasonText">Aku tau kata-kata / sikap aku kemarin bikin kamu sakit hati. Aku gak bermaksud gitu, tapi tetep aja salah.</p>
-      </div>
+      <div class="reason-card"><b id="reasonTitle">1. Aku Salah</b><p id="reasonText">Aku tau kata-kata / sikap aku kemarin bikin kamu sakit hati. Aku gak bermaksud gitu, tapi tetep aja salah.</p></div>
       <div class="dots"><span class="on"></span><span></span><span></span></div>
       <button class="btn btn-pink" id="btnReason" onclick="nextReason()">Alasan Berikutnya →</button>
       <p class="small">Klik buat lanjut, jangan kabur dulu 🥺</p>
     </div>
-
-    <!-- STAGE 4 - REPLACEMENT: CHECK-IN, BUKAN TES MARAH -->
-    <!-- Alasan ganti: slider lama kerasa maksa & jijik. Diganti jadi check-in netral, user pilih perasaan aja, ga ada jawaban benar/salah. -->
     <div class="stage" data-stage="4">
       <div class="big" style="font-size:52px;margin-bottom:10px">🫂</div>
       <h2>Sebelum lanjut...</h2>
@@ -170,8 +147,6 @@ input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
       <button class="btn btn-pink" onclick="go(5)">Lanjut ke Putusan →</button>
       <button class="btn btn-grey" onclick="go(5)">Skip aja, langsung lanjut →</button>
     </div>
-
-    <!-- STAGE 5 FINAL -->
     <div class="stage" data-stage="5">
       <div class="big" style="font-size:56px;margin-bottom:8px">🥺</div>
       <h2>Jadi... maafin aku ya? 💖</h2>
@@ -182,22 +157,19 @@ input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
       </div>
       <p class="small">Tombol Enggak-nya agak nakal, hati-hati 😏</p>
     </div>
-
-    <!-- STAGE 6 CELEBRATION -->
     <div class="stage" data-stage="6">
       <div class="cele-emoji">🥰💖</div>
       <h1>YEAYY!! Makasih yaa!!</h1>
       <p>Kamu udah maafin aku. Janji deh gak ngulangin lagi. Sekarang kita baikan ya? Peluk virtual dulu 🤗</p>
-      <!-- GANTI NOMOR WA DI SINI -->
       <a href="https://wa.me/6281234567890?text=Aku%20udah%20maafin%20kamu%20kok%20💖" target="_blank" rel="noopener" style="width:100%;text-decoration:none"><button class="btn wa-btn" style="margin-top:18px">Balas di WhatsApp 💬</button></a>
       <p class="small">Klik tombol di atas buat langsung chat. Jangan di-ghosting lagi ya 🥺</p>
       <button class="btn btn-outline" onclick="spawnHearts()">Hujan Hati Lagi 💖</button>
     </div>
   </div>
-  <p class="footer">Dibuat khusus buat kamu 💖 • Tap hati 5x ada kejutan</p>
+  <p class="footer">Dibuat khusus buat kamu 💖</p>
+  <!-- RESET SAMAR: kecil, transparan, di bawah footer. Sengaja ga pake tombol gede biar ga mencolok. -->
+  <div class="reset-wrap"><button class="reset-subtle" id="resetBtn" title="Ulang dari awal">↺ ulang dari awal</button></div>
 </div>
-
-<!-- STEALTH CREDIT MODAL -->
 <div class="overlay" id="creditOverlay" onclick="if(event.target===this) this.classList.remove('open')">
   <div class="mini-modal">
     <div style="font-size:44px">✨</div>
@@ -207,29 +179,41 @@ input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
     <button class="btn btn-pink" onclick="document.getElementById('creditOverlay').classList.remove('open')">Tutup</button>
   </div>
 </div>
+<!-- Konfirmasi reset samar -->
+<div class="overlay" id="resetOverlay" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="mini-modal">
+    <div style="font-size:40px">↺</div>
+    <h2 style="margin:8px 0">Ulang dari awal?</h2>
+    <p>Progresnya bakal kehapus dan balik ke halaman pertama.</p>
+    <button class="btn btn-pink" onclick="doReset()">Iya, Ulang</button>
+    <button class="btn btn-grey" onclick="document.getElementById('resetOverlay').classList.remove('open')">Gak jadi</button>
+  </div>
+</div>
 <div id="hearts"></div>
-
 <script>
+// ANTI-HIGHLIGHT JS: blokir seleksi teks via drag cursor / long-press, tapi click tetap lolos
+document.addEventListener('selectstart', function(e){ e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+// Long-press di HP kadang tetap muncul menu: tahan 500ms tanpa gerak -> jangan buka context menu di area card
+document.addEventListener('contextmenu', function(e){
+  if(e.target.closest('.card, .wrap')) e.preventDefault();
+});
 console.log('%c Made with 💖 by @hamdandzrpl %c github.com/hamdandzrpl ', 'background:#FF4D6D;color:#fff;padding:6px 10px;border-radius:8px 0 0 8px;font-weight:bold', 'background:#2B2B33;color:#fff;padding:6px 10px;border-radius:0 8px 8px 0');
-let current = 0;
-let reasonIdx = 0;
-let noCount = 0;
-const reasons = [
+let current=0, reasonIdx=0, noCount=0;
+const reasons=[
   {t:'1. Aku Salah', d:'Aku tau kata-kata / sikap aku kemarin bikin kamu sakit hati. Aku gak bermaksud gitu, tapi tetep aja salah.'},
   {t:'2. Aku Sadar', d:'Pas kamu diem, aku baru sadar betapa pentingnya kamu. Sepi banget rasanya tanpa chat dari kamu.'},
   {t:'3. Aku Mau Perbaiki', d:'Aku janji bakal lebih dengerin, lebih sabar, dan gak ngulangin kesalahan yang sama lagi. Boleh ya? 🥺'}
 ];
-// TANPA NAMA - biar bisa buat siapa aja, dari siapa aja
-const letterText = "Hai kamu...\n\nAku tau aku salah, dan aku nulis ini karena aku beneran ngerasa bersalah.\n\nMaaf ya udah bikin kamu kecewa / marah. Kamu itu penting banget buat aku, dan aku gak mau kita jadi jauh cuma gara-gara ini.\n\nMaafin aku ya? 🥺💖";
+const letterText="Hai kamu...\n\nAku tau aku salah, dan aku nulis ini karena aku beneran ngerasa bersalah.\n\nMaaf ya udah bikin kamu kecewa / marah. Kamu itu penting banget buat aku, dan aku gak mau kita jadi jauh cuma gara-gara ini.\n\nMaafin aku ya? 🥺💖";
 let typingDone=false, typingTimer=null, typingIdx=0, typingSpeed=28, isFast=false;
-
 function save(){ try{localStorage.setItem('apology-stage', current)}catch(e){} }
 function go(n){
   document.querySelectorAll('.stage').forEach(s=>s.classList.remove('active'));
   const el=document.querySelector(`.stage[data-stage="${n}"]`);
   if(el) el.classList.add('active');
   current=n; save();
-  const pct = n===0?14: Math.round(((n+1)/7)*100);
+  const pct=n===0?14:Math.round(((n+1)/7)*100);
   document.getElementById('progressBar').style.width=pct+'%';
   document.getElementById('stepLabel').textContent='STEP '+(n+1)+' / 7';
   if(n===2 && !typingDone && typingIdx===0) startTyping();
@@ -243,17 +227,14 @@ function openEnvelope(){
   document.getElementById('btnAfterEnvelope').style.display='block';
   if(navigator.vibrate) navigator.vibrate(60);
 }
-// TYPING - KLIK DIMANA AJA BUAT NGEBUT
 function startTyping(){
   const target=document.getElementById('typed');
   target.textContent=''; typingIdx=0; isFast=false; typingSpeed=28;
-  clearInterval(typingTimer);
-  typingTimer=setInterval(tickTyping, typingSpeed);
+  clearInterval(typingTimer); typingTimer=setInterval(tickTyping, typingSpeed);
 }
 function tickTyping(){
   const target=document.getElementById('typed');
-  if(typingIdx<letterText.length){ target.textContent+=letterText[typingIdx]; typingIdx++; }
-  else{ finishTyping(); }
+  if(typingIdx<letterText.length){ target.textContent+=letterText[typingIdx]; typingIdx++; } else { finishTyping(); }
 }
 function finishTyping(){
   clearInterval(typingTimer); typingDone=true;
@@ -263,28 +244,19 @@ function finishTyping(){
   document.getElementById('tapHint').textContent='Udah selesai, lanjut yuk 💖';
   document.getElementById('tapHint').classList.remove('fast');
 }
-// Klik dimana aja di stage surat = ngebutin ketikan
 document.addEventListener('click', function(e){
   if(current!==2 || typingDone) return;
-  // Jangan ganggu klik tombol Lanjut (kalau udah muncul)
   if(e.target.closest('#btnLetterNext')) return;
-  if(!isFast){
-    isFast=true; typingSpeed=6;
-    clearInterval(typingTimer);
-    typingTimer=setInterval(tickTyping, typingSpeed);
-    const hint=document.getElementById('tapHint');
-    hint.textContent='⚡ Udah ngebut! Tap lagi buat langsung selesai';
-    hint.classList.add('fast');
-  } else {
-    finishTyping();
-  }
+  if(!isFast){ isFast=true; typingSpeed=6; clearInterval(typingTimer); typingTimer=setInterval(tickTyping, typingSpeed);
+    const hint=document.getElementById('tapHint'); hint.textContent='⚡ Udah ngebut! Tap lagi buat langsung selesai'; hint.classList.add('fast');
+  } else { finishTyping(); }
 });
 function nextReason(){
   reasonIdx++;
   if(reasonIdx>=reasons.length){ go(4); return; }
   document.getElementById('reasonTitle').textContent=reasons[reasonIdx].t;
   document.getElementById('reasonText').textContent=reasons[reasonIdx].d;
-  document.querySelectorAll('.dots span').forEach((d,idx)=> d.classList.toggle('on', idx===reasonIdx));
+  document.querySelectorAll('.dots span').forEach((d,idx)=>d.classList.toggle('on', idx===reasonIdx));
   if(reasonIdx===reasons.length-1) document.getElementById('btnReason').textContent='Lanjut →';
 }
 function pickChoice(el){
@@ -295,31 +267,17 @@ function pickChoice(el){
   if(navigator.vibrate) navigator.vibrate(20);
 }
 function spawnHearts(){
-  const box=document.getElementById('hearts');
-  const emojis=['💖','💕','💗','💓','✨','🥰'];
-  for(let i=0;i<28;i++){
-    const s=document.createElement('span'); s.className='heart'; s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-    s.style.left=Math.random()*100+'vw'; s.style.fontSize=(18+Math.random()*22)+'px';
-    s.style.animationDuration=(2.5+Math.random()*1.5)+'s'; s.style.animationDelay=(Math.random()*0.4)+'s';
-    box.appendChild(s); setTimeout(()=>s.remove(),4500);
-  }
+  const box=document.getElementById('hearts'); const emojis=['💖','💕','💗','💓','✨','🥰'];
+  for(let i=0;i<28;i++){ const s=document.createElement('span'); s.className='heart'; s.textContent=emojis[Math.floor(Math.random()*emojis.length)]; s.style.left=Math.random()*100+'vw'; s.style.fontSize=(18+Math.random()*22)+'px'; s.style.animationDuration=(2.5+Math.random()*1.5)+'s'; s.style.animationDelay=(Math.random()*0.4)+'s'; box.appendChild(s); setTimeout(()=>s.remove(),4500); }
 }
 function finish(){ go(6); }
-const btnNo=document.getElementById('btnNoFinal');
-const btnYes=document.getElementById('btnYesFinal');
-const finalArea=document.getElementById('finalArea');
+const btnNo=document.getElementById('btnNoFinal'); const btnYes=document.getElementById('btnYesFinal'); const finalArea=document.getElementById('finalArea');
 const yesTexts=['Maafin 💖','Maafin yaa 🥺','Pliss maafin 🥺💖','Yakin enggak mau? 🥺','Pencet yang pink ajaa 💖'];
 const noTexts=['Enggak','Yakin?','Serius?','Beneran?','Gak bisa 🥺'];
 function moveNo(){
-  noCount=Math.min(noCount+1,4);
-  btnYes.textContent=yesTexts[noCount];
-  btnNo.textContent=noTexts[noCount];
-  btnYes.style.transform=`scale(${1+noCount*0.08})`;
-  if(noCount>=2) btnYes.classList.add('pulse');
-  const maxX = finalArea.clientWidth - 110;
-  const maxY = 170;
-  const x = Math.random()*Math.max(maxX,10);
-  const y = 60 + Math.random()*maxY;
+  noCount=Math.min(noCount+1,4); btnYes.textContent=yesTexts[noCount]; btnNo.textContent=noTexts[noCount];
+  btnYes.style.transform=`scale(${1+noCount*0.08})`; if(noCount>=2) btnYes.classList.add('pulse');
+  const maxX=finalArea.clientWidth-110, maxY=170, x=Math.random()*Math.max(maxX,10), y=60+Math.random()*maxY;
   btnNo.style.left=x+'px'; btnNo.style.top=y+'px'; btnNo.style.width='110px'; btnNo.style.position='absolute';
   document.getElementById('finalText').textContent='Yah, tombolnya kabur! Kejar dong 😏';
   if(navigator.vibrate) navigator.vibrate(30);
@@ -327,17 +285,39 @@ function moveNo(){
 btnNo.addEventListener('click', moveNo);
 btnNo.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
 btnNo.addEventListener('mouseover', moveNo);
+// EASTER EGG CREDIT: tap 💌 5x cepet di halaman pertama
 let tapCount=0, tapTimer=null;
 document.getElementById('secretHeart').addEventListener('click', ()=>{
-  tapCount++; clearTimeout(tapTimer);
-  tapTimer=setTimeout(()=>tapCount=0,1200);
+  tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(()=>tapCount=0,1200);
   if(tapCount>=5){ tapCount=0; document.getElementById('creditOverlay').classList.add('open'); spawnHearts(); }
 });
-try{
-  const saved=parseInt(localStorage.getItem('apology-stage')||'0',10);
-  if(saved>0 && saved<6){ go(saved); }
-}catch(e){}
-/* slider marah dihapus - diganti check-in */
+// RESET SAMAR
+document.getElementById('resetBtn').addEventListener('click', ()=>{ document.getElementById('resetOverlay').classList.add('open'); });
+function doReset(){
+  try{ localStorage.removeItem('apology-stage'); }catch(e){}
+  document.getElementById('resetOverlay').classList.remove('open');
+  // Reset semua state biar beneran dari awal
+  current=0; reasonIdx=0; noCount=0; typingDone=false; typingIdx=0; isFast=false;
+  const env=document.getElementById('envelope'); if(env) env.classList.remove('open');
+  const es=document.getElementById('envelopeStage'); if(es) es.classList.remove('open');
+  const btnEnv=document.getElementById('btnAfterEnvelope'); if(btnEnv) btnEnv.style.display='none';
+  const hintEnv=document.getElementById('envelopeHint'); if(hintEnv) hintEnv.textContent='👆 Tap amplopnya dulu';
+  const typed=document.getElementById('typed'); if(typed) typed.textContent='';
+  const cursor=document.getElementById('cursor'); if(cursor) cursor.style.display='inline-block';
+  const btnLetter=document.getElementById('btnLetterNext'); if(btnLetter) btnLetter.style.display='none';
+  const tapHint=document.getElementById('tapHint'); if(tapHint){ tapHint.textContent='👆 Tap dimana aja biar ngetiknya ngebut'; tapHint.classList.remove('fast'); }
+  document.getElementById('reasonTitle').textContent=reasons[0].t;
+  document.getElementById('reasonText').textContent=reasons[0].d;
+  document.querySelectorAll('.dots span').forEach((d,idx)=>d.classList.toggle('on', idx===0));
+  document.getElementById('btnReason').textContent='Alasan Berikutnya →';
+  document.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
+  const fb=document.getElementById('checkinFeedback'); if(fb){ fb.textContent='Pilih salah satu ya, ga ada jawaban yang salah kok.'; fb.style.color=''; fb.style.fontWeight=''; }
+  btnYes.style.transform='scale(1)'; btnYes.textContent=yesTexts[0]; btnYes.classList.remove('pulse');
+  btnNo.style.transform='scale(1)'; btnNo.textContent=noTexts[0]; btnNo.style.left='0px'; btnNo.style.top='72px'; btnNo.style.width='100%';
+  document.getElementById('finalText').textContent='Plis, jangan pencet yang abu-abu. Pencet yang pink aja.';
+  go(0);
+}
+try{ const saved=parseInt(localStorage.getItem('apology-stage')||'0',10); if(saved>0 && saved<6){ go(saved); } }catch(e){}
 </script>
 </body>
 </html>
