@@ -202,10 +202,9 @@ _Bikin web lucu lainnya? Cek GitHub-nya._
 
 <br>
 
-[Made with Love](https://img.shields.io/badge/Made_with-💖-FF4D6D?style=for-the-badge)
-[For You](https://img.shields.io/badge/For-You-FFD6E0?style=for-the-badge)
 
-**⭐ Kalau suka project ini, kasih star ya!**
+
+**⭐ berikan stars Kalau suka project seperti ini!**
 
 </div>
 
