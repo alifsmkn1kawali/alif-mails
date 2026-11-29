@@ -197,7 +197,7 @@ Orang normal gak bakal tap 5x, mereka langsung klik `Buka Sekarang`. Jadi aman.
 ### 💖 Credit
 
 **Built by [@hamdandzrpl](https://github.com/hamdandzrpl)**
-
+**my friend [@IbnuFathah](https://github.com/IbnuFathah)**
 _Bikin web lucu lainnya? Cek GitHub-nya._
 
 <br>
