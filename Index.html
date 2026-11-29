@@ -156,20 +156,19 @@ input[type=range]{width:100%;margin:12px 0 6px;accent-color:#FF4D6D}
       <p class="small">Klik buat lanjut, jangan kabur dulu 🥺</p>
     </div>
 
-    <!-- STAGE 4 QUIZ -->
+    <!-- STAGE 4 - REPLACEMENT: CHECK-IN, BUKAN TES MARAH -->
+    <!-- Alasan ganti: slider lama kerasa maksa & jijik. Diganti jadi check-in netral, user pilih perasaan aja, ga ada jawaban benar/salah. -->
     <div class="stage" data-stage="4">
-      <h2>Seberapa marah kamu? 😤</h2>
-      <p>Jujur aja, aku kuat kok dengerinnya...</p>
-      <div class="slider-wrap">
-        <label>Level marah: <span id="angerVal" style="color:#FF4D6D">7</span> / 10</label>
-        <input type="range" min="1" max="10" value="7" id="angerSlider" oninput="document.getElementById('angerVal').textContent=this.value">
-        <p style="font-size:12.5px;margin-top:4px" id="angerDesc">Hmm, lumayan marah ya... wajar sih 🥺</p>
-      </div>
-      <p style="margin-top:16px;font-weight:700;text-align:left;width:100%">Hukuman yang pantas buat aku:</p>
-      <div class="choice" onclick="pickChoice(this)">🍜 A. Traktir seblak + es teh, baru maafin</div>
-      <div class="choice" onclick="pickChoice(this)">😤 B. Diemin 3 hari, biar kapok</div>
-      <div class="choice" onclick="pickChoice(this)">💖 C. Maafin aja, capek marah-marah terus</div>
-      <button class="btn btn-pink" onclick="go(5)">Udah, Lanjut ke Putusan →</button>
+      <div class="big" style="font-size:52px;margin-bottom:10px">🫂</div>
+      <h2>Sebelum lanjut...</h2>
+      <p>Gapapa kok kalau masih belum sepenuhnya oke. Coba pilih yang paling kerasa sekarang:</p>
+      <div class="choice" onclick="pickChoice(this)">😤 Masih kesel, butuh waktu dulu</div>
+      <div class="choice" onclick="pickChoice(this)">😕 Bingung, gatau harus ngomong apa</div>
+      <div class="choice" onclick="pickChoice(this)">🙂 Udah agak mendingan, tapi masih kepikiran</div>
+      <div class="choice" onclick="pickChoice(this)">😶 Lagi males ngomong, baca aja dulu</div>
+      <p class="small" id="checkinFeedback" style="min-height:20px">Pilih salah satu ya, ga ada jawaban yang salah kok.</p>
+      <button class="btn btn-pink" onclick="go(5)">Lanjut ke Putusan →</button>
+      <button class="btn btn-grey" onclick="go(5)">Skip aja, langsung lanjut →</button>
     </div>
 
     <!-- STAGE 5 FINAL -->
@@ -286,11 +285,13 @@ function nextReason(){
   document.getElementById('reasonTitle').textContent=reasons[reasonIdx].t;
   document.getElementById('reasonText').textContent=reasons[reasonIdx].d;
   document.querySelectorAll('.dots span').forEach((d,idx)=> d.classList.toggle('on', idx===reasonIdx));
-  if(reasonIdx===reasons.length-1) document.getElementById('btnReason').textContent='Lanjut ke Tes Marah →';
+  if(reasonIdx===reasons.length-1) document.getElementById('btnReason').textContent='Lanjut →';
 }
 function pickChoice(el){
   document.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected'));
   el.classList.add('selected');
+  const fb=document.getElementById('checkinFeedback');
+  if(fb){ fb.textContent='Oke, noted. Makasih udah jujur.'; fb.style.color='#FF4D6D'; fb.style.fontWeight='700'; }
   if(navigator.vibrate) navigator.vibrate(20);
 }
 function spawnHearts(){
@@ -336,10 +337,7 @@ try{
   const saved=parseInt(localStorage.getItem('apology-stage')||'0',10);
   if(saved>0 && saved<6){ go(saved); }
 }catch(e){}
-document.getElementById('angerSlider').addEventListener('input', function(){
-  const v=parseInt(this.value);
-  document.getElementById('angerDesc').textContent = v<=3 ? 'Masih aman, masih bisa dibujuk 😌' : v<=7 ? 'Hmm, lumayan marah ya... wajar sih 🥺' : 'Waduh marah banget... aku harus usaha lebih keras 💔';
-});
+/* slider marah dihapus - diganti check-in */
 </script>
 </body>
 </html>
